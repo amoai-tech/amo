@@ -1,0 +1,10 @@
+{
+  "description": "This web application serves as a foundational design project for Sun AI Agency, showcasing AI services and solutions with a clean, professional layout.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
