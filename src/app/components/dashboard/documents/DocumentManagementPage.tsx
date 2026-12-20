@@ -80,7 +80,7 @@ export default function DocumentManagementPage() {
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const searchDebounceRef = useRef<ReturnType<typeof setTimeout>>();
+  const searchDebounceRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   // ── Fetch documents ──
   const fetchDocuments = useCallback(async () => {
@@ -127,7 +127,7 @@ export default function DocumentManagementPage() {
     if (fileArray.length === 0) return;
 
     setUploading(true);
-    const progress = fileArray.map(f => ({ name: f.name, status: 'uploading' as const }));
+    const progress: typeof uploadProgress = fileArray.map(f => ({ name: f.name, status: 'uploading' }));
     setUploadProgress(progress);
 
     for (let i = 0; i < fileArray.length; i++) {

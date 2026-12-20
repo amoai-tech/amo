@@ -284,8 +284,8 @@ export function WizardProvider({ children }: { children: ReactNode }) {
 
   // Persist to localStorage on every change (debounced) with save status
   // Also persist to Supabase cloud storage with auth token
-  const resetTimerRef = useRef<ReturnType<typeof setTimeout>>();
-  const cloudSaveRef = useRef<ReturnType<typeof setTimeout>>();
+  const resetTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const cloudSaveRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
     setSaveStatus('saving');

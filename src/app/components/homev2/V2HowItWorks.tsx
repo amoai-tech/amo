@@ -2,7 +2,7 @@
 // BCG design system dark variant: charcoal bg, white text, Georgia serif, green accents, 4px radius
 
 import { useRef } from 'react';
-import { motion, useInView, useScroll, useTransform } from 'motion/react';
+import { motion, useInView, useScroll, useTransform, type Variants } from 'motion/react';
 
 interface V2HowItWorksProps {
   onNavigate?: (page: string) => void;
@@ -29,8 +29,8 @@ export default function V2HowItWorks({ onNavigate }: V2HowItWorksProps) {
   ];
 
   const containerVariants = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.2, delayChildren: 0.3 } } };
-  const headlineVariants = { hidden: { opacity: 0, y: 50 }, visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } } };
-  const stepVariants = { hidden: { opacity: 0, x: 60, scale: 0.95 }, visible: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } } };
+  const headlineVariants: Variants = { hidden: { opacity: 0, y: 50 }, visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } } };
+  const stepVariants: Variants = { hidden: { opacity: 0, x: 60, scale: 0.95 }, visible: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } } };
 
   return (
     <section ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden" style={{ backgroundColor: '#1A1A1A' }}>

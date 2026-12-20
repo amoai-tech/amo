@@ -31,8 +31,7 @@ async function getFreshAccessToken(): Promise<string | null> {
     const expiresAt = session.expires_at; // Unix timestamp (seconds)
     if (expiresAt && expiresAt < Date.now() / 1000 + 60) {
       const { data } = await supabase.auth.refreshSession();
-      // If refresh succeeded, use the new token; otherwise return null
-      // so the caller falls back to anonKey instead of using the expired JWT.
+      // If refresh fails, return null so authenticated callers fail closed.
       return data?.session?.access_token ?? null;
     }
 
@@ -444,16 +443,16 @@ export const crmApi = {
     api<{ client: Client; contacts: CRMContact[] }>(`/crm/clients/${id}`, { token }),
 
   createClient: (data: Partial<Client>, token?: string) =>
-    api<{ client: Client }>('/crm/clients', { method: 'POST', body: data as Record<string, unknown>, token }),
+    api<{ client: Client }>('/crm/clients', { method: 'POST', body: { ...data }, token }),
 
   updateClient: (id: string, data: Partial<Client>, token?: string) =>
-    api<{ client: Client }>(`/crm/clients/${id}`, { method: 'PUT', body: data as Record<string, unknown>, token }),
+    api<{ client: Client }>(`/crm/clients/${id}`, { method: 'PUT', body: { ...data }, token }),
 
   deleteClient: (id: string, token?: string) =>
     api<{ success: boolean }>(`/crm/clients/${id}`, { method: 'DELETE', token }),
 
   createContact: (clientId: string, data: Partial<CRMContact>, token?: string) =>
-    api<{ contact: CRMContact }>(`/crm/clients/${clientId}/contacts`, { method: 'POST', body: data as Record<string, unknown>, token }),
+    api<{ contact: CRMContact }>(`/crm/clients/${clientId}/contacts`, { method: 'POST', body: { ...data }, token }),
 };
 
 // ── Pipeline API (Phase 7 — CRM Pipeline Kanban) ──
@@ -472,7 +471,7 @@ export const pipelineApi = {
     api<PipelineData>(`/crm/pipelines/${id}`, { token }),
 
   createDeal: (data: DealCreateInput, token?: string) =>
-    api<{ deal: Deal }>('/crm/deals', { method: 'POST', body: data as Record<string, unknown>, token }),
+    api<{ deal: Deal }>('/crm/deals', { method: 'POST', body: { ...data }, token }),
 
   getDeal: (id: string, token?: string) =>
     api<{ deal: DealDetail; contact: any; interactions: Interaction[] }>(`/crm/deals/${id}`, { token }),
@@ -484,7 +483,7 @@ export const pipelineApi = {
     api<{ success: boolean }>(`/crm/deals/${id}`, { method: 'DELETE', token }),
 
   logInteraction: (data: InteractionCreateInput, token?: string) =>
-    api<{ interaction: Interaction }>('/crm/interactions', { method: 'POST', body: data as Record<string, unknown>, token }),
+    api<{ interaction: Interaction }>('/crm/interactions', { method: 'POST', body: { ...data }, token }),
 
   getInteractions: (dealId: string, token?: string) =>
     api<{ interactions: Interaction[] }>(`/crm/deals/${dealId}/interactions`, { token }),
@@ -511,11 +510,9 @@ export const documentApi = {
 
   upload: async (file: File, meta: { name?: string; category?: string; project_id?: string; project_name?: string }, token?: string) => {
     // For file upload, we need to use FormData and handle auth manually
-    let activeToken = token;
-    if (token && token !== publicAnonKey) {
-      const fresh = await getFreshAccessToken();
-      activeToken = fresh || publicAnonKey;
-    }
+    if (!token || token === publicAnonKey) return { data: null, error: 'Please sign in to upload files.' };
+    const activeToken = await getFreshAccessToken();
+    if (!activeToken) return { data: null, error: 'Session expired. Please sign in again.' };
 
     const formData = new FormData();
     formData.append('file', file);
@@ -529,7 +526,7 @@ export const documentApi = {
       const response = await fetch(url, {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${activeToken || publicAnonKey}`,
+          Authorization: `Bearer ${activeToken}`,
         },
         body: formData,
       });
@@ -572,7 +569,7 @@ export const workflowApi = {
     api<{ workflows: Workflow[] }>('/dashboard/workflows', { token }),
 
   create: (data: WorkflowCreateInput, token?: string) =>
-    api<{ workflow: Workflow }>('/dashboard/workflows', { method: 'POST', body: data as Record<string, unknown>, token }),
+    api<{ workflow: Workflow }>('/dashboard/workflows', { method: 'POST', body: { ...data }, token }),
 
   update: (id: string, data: Partial<Workflow>, token?: string) =>
     api<{ workflow: Workflow }>('/dashboard/workflows', { method: 'POST', body: { id, ...data } as Record<string, unknown>, token }),
@@ -601,7 +598,7 @@ export const workflowApi = {
   installTemplate: (template: WorkflowCreateInput, token?: string) =>
     api<{ workflow: Workflow }>('/dashboard/workflows/install-template', {
       method: 'POST',
-      body: template as Record<string, unknown>,
+      body: { ...template },
       token,
     }),
 };
@@ -631,7 +628,7 @@ export const financialApi = {
   },
 
   createInvoice: (data: InvoiceCreateInput, token?: string) =>
-    api<{ invoice: Invoice }>('/dashboard/financial/invoices', { method: 'POST', body: data as Record<string, unknown>, token }),
+    api<{ invoice: Invoice }>('/dashboard/financial/invoices', { method: 'POST', body: { ...data }, token }),
 
   updateInvoice: (id: string, updates: Partial<Invoice>, token?: string) =>
     api<{ invoice: Invoice }>(`/dashboard/financial/invoices/${id}`, { method: 'PUT', body: updates as Record<string, unknown>, token }),
@@ -643,7 +640,7 @@ export const financialApi = {
     api<{ success: boolean; message: string }>(`/dashboard/financial/invoices/${id}/reminder`, { method: 'POST', body: {}, token }),
 
   recordPayment: (data: PaymentRecordInput, token?: string) =>
-    api<{ payment: Payment; invoice: Invoice }>('/dashboard/financial/payments/record', { method: 'POST', body: data as Record<string, unknown>, token }),
+    api<{ payment: Payment; invoice: Invoice }>('/dashboard/financial/payments/record', { method: 'POST', body: { ...data }, token }),
 
   listPayments: (invoiceId?: string, token?: string) => {
     const qs = invoiceId ? `?invoice_id=${invoiceId}` : '';

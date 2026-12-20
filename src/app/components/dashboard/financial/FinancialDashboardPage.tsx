@@ -268,7 +268,6 @@ export default function FinancialDashboardPage() {
                     stroke="#00875A"
                     strokeWidth={2}
                     dot={{ r: 3, fill: '#00875A' }}
-                    strokeDasharray={(d: any) => ''}
                   />
                 </LineChart>
               </ResponsiveContainer>
@@ -561,7 +560,7 @@ function CreateInvoiceModal({
       project_name: projectName || 'General',
       amount: parseFloat(amount),
       due_date: dueDate,
-      line_items: [{ description: projectName || 'Services', quantity: 1, unit_price: parseFloat(amount) }],
+      line_items: [{ description: projectName || 'Services', quantity: 1, unit_price: parseFloat(amount), total: parseFloat(amount) }],
       notes,
     });
     setSaving(false);

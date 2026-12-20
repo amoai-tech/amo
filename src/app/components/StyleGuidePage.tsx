@@ -59,7 +59,7 @@ export default function StyleGuidePage() {
     },
   ];
 
-  const sprucedColors = [
+  const sprucedColors: { name: string; hex: string; usage: string; textColor: string; border?: boolean }[] = [
     {
       name: 'Warm Beige',
       hex: '#F4F3EE',
