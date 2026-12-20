@@ -844,5 +844,5 @@ No wasted cycles. No over-engineering. No 8-month timelines.
 ---
 
 *Last updated: 2026-02-27*  
-*Author: AMO AI Design System*  
+*Author: AMO AI Design System*\
 *Version: 2.0 — Light Luxury Editorial*

@@ -56,15 +56,11 @@ export async function api<T = unknown>(
   const { method = 'GET', body, token } = options;
 
   try {
-    // If a token was provided (authenticated request), always get a fresh one
-    // from the Supabase session to avoid stale JWT errors. The Supabase JS
-    // client handles auto-refresh internally.
-    // If no fresh token is available (session expired), fall back to anonKey
-    // so the request still reaches the edge function (which only checks header presence).
+    // An authenticated request must never be retried as an anonymous caller.
     let activeToken = token;
     if (token && token !== publicAnonKey) {
-      const fresh = await getFreshAccessToken();
-      activeToken = fresh || publicAnonKey;
+      activeToken = (await getFreshAccessToken()) ?? undefined;
+      if (!activeToken) return { data: null, error: 'Session expired. Please sign in again.' };
     }
 
     const headers: Record<string, string> = {
@@ -84,31 +80,19 @@ export async function api<T = unknown>(
     const url = `${BASE_URL}${route.startsWith('/') ? route : `/${route}`}`;
     let response = await fetch(url, fetchOptions);
 
-    // If still 401 after using a fresh token, try one explicit refresh cycle
-    // then fall back to anon key so the edge function gateway accepts the request
+    // Retry once with a refreshed user JWT, never with the public key.
     if (response.status === 401 && activeToken && activeToken !== publicAnonKey) {
-      // Attempt to force-refresh the Supabase session for a new token
       try {
-        const supabase = getSupabaseClient();
-        const { data: refreshData } = await supabase.auth.refreshSession();
-        if (refreshData?.session?.access_token) {
-          const refreshedHeaders = { ...headers, Authorization: `Bearer ${refreshData.session.access_token}` };
-          const refreshedResponse = await fetch(url, { ...fetchOptions, headers: refreshedHeaders });
-          if (refreshedResponse.ok) {
-            const refreshedData = await refreshedResponse.json();
-            return { data: refreshedData as T, error: null };
-          }
-        }
+        const { data } = await getSupabaseClient().auth.refreshSession();
+        const refreshedToken = data?.session?.access_token;
+        if (!refreshedToken) return { data: null, error: 'Session expired. Please sign in again.' };
+        response = await fetch(url, {
+          ...fetchOptions,
+          headers: { ...headers, Authorization: `Bearer ${refreshedToken}` },
+        });
       } catch {
-        // Refresh failed — fall through to anon key retry
+        return { data: null, error: 'Session expired. Please sign in again.' };
       }
-
-      // Silently fall back to anon key — this is expected when session is stale
-      const retryHeaders = { ...headers, Authorization: `Bearer ${publicAnonKey}` };
-      response = await fetch(url, {
-        ...fetchOptions,
-        headers: retryHeaders,
-      });
     }
 
     const data = await response.json();

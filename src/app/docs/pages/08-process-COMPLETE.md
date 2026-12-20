@@ -421,7 +421,7 @@ Used `lg:grid-cols-2` for desktop 2-column, auto-stacks on mobile without media 
 ## 📈 **Impact**
 
 This section will:
-✅ Clearly communicate AMO AI's structured process  
+✅ Clearly communicate AMO AI's structured process\
 ✅ Build trust through transparency  
 ✅ Differentiate with AI-powered methodology  
 ✅ Reinforce premium positioning with editorial design  

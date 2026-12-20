@@ -9,11 +9,7 @@ import { useAuth } from './AuthContext';
 
 export default function Header() {
   const location = useLocation();
-  const isOpenBot = /^\/openbot\/?$/.test(location.pathname);
   const isHomepage = location.pathname === '/';
-  const isMVPPage = /^\/mvp-(v2|builder)\/?$/.test(location.pathname);
-  const isSolutionsPage = /^\/solutions\/?$/.test(location.pathname);
-  const useWideNav = isOpenBot || isHomepage || isMVPPage || isSolutionsPage;
   const { user, signOut } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
@@ -33,7 +29,7 @@ export default function Header() {
   }, [mobileMenuOpen]);
 
   useEffect(() => {
-    if (!useWideNav || !mobileMenuOpen) return;
+    if (!mobileMenuOpen) return;
     const desktop = window.matchMedia('(min-width: 64rem)');
     const closeOnDesktop = () => { if (desktop.matches) setMobileMenuOpen(false); };
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -47,7 +43,7 @@ export default function Header() {
       desktop.removeEventListener('change', closeOnDesktop);
       document.removeEventListener('keydown', closeOnEscape);
     };
-  }, [useWideNav, mobileMenuOpen]);
+  }, [mobileMenuOpen]);
 
   // Close user menu on outside click
   useEffect(() => {
@@ -101,7 +97,7 @@ export default function Header() {
               <button
                 ref={mobileToggleRef}
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className={`flex items-center justify-center rounded transition-colors hover:bg-gray-50 ${useWideNav ? 'lg:hidden size-11 focus-visible:outline-2 focus-visible:outline-offset-2' : 'md:hidden size-9'}`}
+                className={`flex items-center justify-center rounded transition-colors hover:bg-gray-50 lg:hidden size-11 focus-visible:outline-2 focus-visible:outline-offset-2`}
                 style={{ border: '1px solid #E8E8E4', borderRadius: '4px' }}
                 aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={mobileMenuOpen}
@@ -127,7 +123,7 @@ export default function Header() {
             </div>
 
             {/* Desktop Navigation */}
-            <nav aria-label="Primary navigation" className={`hidden items-center gap-1 ${useWideNav ? 'lg:flex' : 'md:flex'}`}>
+            <nav aria-label="Primary navigation" className={`hidden items-center gap-1 lg:flex`}>
               {navItems.slice(1).map((item) => (
                 <Link
                   key={item.path}
@@ -221,9 +217,9 @@ export default function Header() {
       {/* Mobile Menu Overlay */}
       <div
         id="site-mobile-menu"
-        className={`fixed inset-0 z-40 transition-opacity duration-200 ${useWideNav ? 'lg:hidden motion-reduce:transition-none' : 'md:hidden'} ${
+        className={`fixed inset-0 z-40 transition-opacity duration-200 lg:hidden motion-reduce:transition-none ${
           mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-        } ${useWideNav && !mobileMenuOpen ? 'invisible' : ''}`}
+        } ${!mobileMenuOpen ? 'invisible' : ''}`}
       >
         {/* Backdrop */}
         <div

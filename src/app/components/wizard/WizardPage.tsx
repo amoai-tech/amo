@@ -44,9 +44,9 @@ function WizardStepRenderer() {
     <AnimatePresence mode="wait">
       <motion.div
         key={state.currentStep}
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: 1, x: 0 }}
-        exit={{ opacity: 0, x: -20 }}
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -12 }}
         transition={{ duration: 0.25 }}
       >
         {stepComponents[state.currentStep] || stepComponents[1]}

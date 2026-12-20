@@ -2,7 +2,7 @@
 
 **Purpose:** Velocity-focused 4-phase timeline section with dark navy theme  
 **Style:** Modern SaaS with orange accents and horizontal timeline  
-**Reference:** Based on "AMO AI Velocity System" design  
+**Reference:** Based on "AMO AI Velocity System" design\
 **Status:** 📋 Wireframe Documentation  
 **Last Updated:** February 27, 2026
 

@@ -1,5 +1,6 @@
 import { motion, useInView } from 'motion/react';
 import { useRef } from 'react';
+import { Link } from 'react-router';
 import { ArrowRight, CheckCircle } from 'lucide-react';
 
 const backgroundImg = 'https://images.unsplash.com/photo-1768323275769-6615e7cfcbe4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjByb2JvdCUyMGF1dG9tYXRpb24lMjB0ZWNobm9sb2d5fGVufDF8fHx8MTc3MjIxNjk3OHww&ixlib=rb-4.1.0&q=80&w=1080';
@@ -53,18 +54,18 @@ export default function AIAgentsHero() {
 
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row gap-4 mb-12">
-              <button className="bg-[#84CC16] text-gray-900 px-8 py-4 rounded-full font-semibold font-['Lora'] hover:bg-[#73b512] hover:shadow-lg hover:shadow-[#84CC16]/30 transition-all duration-300 flex items-center justify-center gap-2">
+              <a href="#agent-capabilities" className="bg-[#84CC16] text-gray-900 px-8 py-4 rounded-full font-semibold font-['Lora'] hover:bg-[#73b512] hover:shadow-lg hover:shadow-[#84CC16]/30 transition-all duration-300 flex items-center justify-center gap-2">
                 Explore Agent Capabilities
                 <ArrowRight className="w-5 h-5" />
-              </button>
-              <button className="border-2 border-white/20 text-white px-8 py-4 rounded-full font-semibold font-['Lora'] hover:bg-white/10 hover:border-white/40 transition-all duration-300">
+              </a>
+              <Link to="/wizard" className="border-2 border-white/20 text-white px-8 py-4 rounded-full font-semibold font-['Lora'] hover:bg-white/10 hover:border-white/40 transition-all duration-300">
                 Build Your Agent System
-              </button>
+              </Link>
             </div>
 
             {/* Proof Line */}
             <p className="text-sm text-white/60 mb-6 font-['Lora']">
-              Powering 150+ autonomous workflows across sales, operations, and content.
+              Designed for sales, operations, and content workflows.
             </p>
 
             {/* Micro-Trust Bullets */}
@@ -134,7 +135,7 @@ export default function AIAgentsHero() {
                 <div className="mt-6 pt-6 border-t border-white/10">
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-white/60 font-['Lora']">Active Workflows</span>
-                    <span className="text-[#84CC16] font-bold font-['Lora']">37 running</span>
+                    <span className="text-[#84CC16] font-bold font-['Lora']">Illustrative example</span>
                   </div>
                 </div>
               </div>
@@ -146,8 +147,8 @@ export default function AIAgentsHero() {
                 transition={{ duration: 0.6, delay: 1 }}
                 className="absolute -bottom-6 -left-6 bg-[#84CC16] text-gray-900 rounded-2xl p-4 shadow-xl"
               >
-                <div className="text-3xl font-bold font-['Playfair_Display']">94%</div>
-                <div className="text-xs font-['Lora'] font-semibold">Automation Rate</div>
+                <div className="text-3xl font-bold font-['Playfair_Display']">Example</div>
+                <div className="text-xs font-['Lora'] font-semibold">Workflow metric</div>
               </motion.div>
             </div>
           </motion.div>

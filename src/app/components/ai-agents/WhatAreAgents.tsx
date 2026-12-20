@@ -76,8 +76,8 @@ export default function WhatAreAgents() {
             ].map((item, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, x: 40 }}
-                animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 40 }}
+                initial={{ opacity: 0, y: 24 }}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
                 transition={{ duration: 0.6, delay: 0.3 + index * 0.1 }}
                 className="bg-white border border-gray-200 rounded-3xl p-8 hover:-translate-y-2 transition-all duration-300 shadow-lg"
               >

@@ -956,6 +956,6 @@ const metrics: Metric[] = [
 ---
 
 *Last updated: 2026-02-27*  
-*Author: AMO AI Design System*  
+*Author: AMO AI Design System*\
 *Version: 1.0 — Technology Stack Section*  
 *Status: Ready for Implementation*
