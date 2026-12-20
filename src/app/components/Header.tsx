@@ -9,10 +9,12 @@ import { useAuth } from './AuthContext';
 
 export default function Header() {
   const location = useLocation();
+  const isHomepage = location.pathname === '/';
   const { user, signOut } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -26,6 +28,23 @@ export default function Header() {
     return () => { document.body.style.overflow = ''; };
   }, [mobileMenuOpen]);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const desktop = window.matchMedia('(min-width: 64rem)');
+    const closeOnDesktop = () => { if (desktop.matches) setMobileMenuOpen(false); };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setMobileMenuOpen(false);
+      mobileToggleRef.current?.focus();
+    };
+    desktop.addEventListener('change', closeOnDesktop);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      desktop.removeEventListener('change', closeOnDesktop);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [mobileMenuOpen]);
+
   // Close user menu on outside click
   useEffect(() => {
     const handler = (e: MouseEvent) => {
@@ -37,7 +56,14 @@ export default function Header() {
     return () => document.removeEventListener('mousedown', handler);
   }, []);
 
-  const navItems = [
+  const navItems = isHomepage ? [
+    { path: '/', label: 'Home' },
+    { path: '/services', label: 'Services' },
+    { path: '/industries', label: 'Industries' },
+    { path: '/projects', label: 'Our Work' },
+    { path: '/process', label: 'How We Work' },
+    { path: '/about', label: 'About' },
+  ] : [
     { path: '/', label: 'Home' },
     { path: '/solutions', label: 'Solutions' },
     { path: '/services', label: 'Services' },
@@ -69,11 +95,13 @@ export default function Header() {
             <div className="flex items-center gap-3">
               {/* Mobile hamburger */}
               <button
+                ref={mobileToggleRef}
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="md:hidden flex items-center justify-center w-9 h-9 rounded transition-colors hover:bg-gray-50"
+                className={`flex items-center justify-center rounded transition-colors hover:bg-gray-50 lg:hidden size-11 focus-visible:outline-2 focus-visible:outline-offset-2`}
                 style={{ border: '1px solid #E8E8E4', borderRadius: '4px' }}
                 aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={mobileMenuOpen}
+                aria-controls="site-mobile-menu"
               >
                 {mobileMenuOpen ? (
                   <X className="w-4 h-4" style={{ color: '#1A1A1A' }} />
@@ -89,18 +117,18 @@ export default function Header() {
               >
                 <Sun className="w-5 h-5" style={{ color: '#00875A' }} />
                 <span style={{ fontFamily: 'Georgia, serif', fontSize: '1.05rem' }}>
-                  Sun AI Agency
+                  AMO AI
                 </span>
               </Link>
             </div>
 
             {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center gap-1">
+            <nav aria-label="Primary navigation" className={`hidden items-center gap-1 lg:flex`}>
               {navItems.slice(1).map((item) => (
                 <Link
                   key={item.path}
                   to={item.path}
-                  className="px-3.5 py-2 text-sm transition-colors"
+                  className={`px-3.5 py-2 text-sm transition-colors ${isHomepage ? 'inline-flex min-h-11 items-center focus-visible:outline-2 focus-visible:outline-offset-2' : ''}`}
                   style={{
                     color: isActive(item.path) ? '#1A1A1A' : '#6B6B63',
                     borderBottom: isActive(item.path) ? '2px solid #00875A' : '2px solid transparent',
@@ -170,14 +198,14 @@ export default function Header() {
 
                 <Link
                   to="/wizard"
-                  className="flex items-center gap-1.5 px-5 py-2 text-sm transition-colors"
+                  className={`flex items-center gap-1.5 px-5 py-2 text-sm transition-colors ${isHomepage ? 'min-h-11 focus-visible:outline-2 focus-visible:outline-offset-2' : ''}`}
                   style={{
                     backgroundColor: '#00875A',
                     color: '#FFFFFF',
                     borderRadius: '4px',
                   }}
                 >
-                  Start Project
+                  {isHomepage ? 'Start Your Project' : 'Start Project'}
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -188,9 +216,10 @@ export default function Header() {
 
       {/* Mobile Menu Overlay */}
       <div
-        className={`fixed inset-0 z-40 transition-opacity duration-200 md:hidden ${
+        id="site-mobile-menu"
+        className={`fixed inset-0 z-40 transition-opacity duration-200 lg:hidden motion-reduce:transition-none ${
           mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-        }`}
+        } ${!mobileMenuOpen ? 'invisible' : ''}`}
       >
         {/* Backdrop */}
         <div
@@ -326,7 +355,7 @@ export default function Header() {
                   borderRadius: '4px',
                 }}
               >
-                Start Project
+                {isHomepage ? 'Start Your Project' : 'Start Project'}
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link

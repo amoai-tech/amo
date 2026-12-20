@@ -8,7 +8,7 @@ interface UseScrollAnimationOptions {
 
 export function useScrollAnimation(
   options: UseScrollAnimationOptions = {}
-): [RefObject<HTMLElement>, boolean] {
+): [RefObject<HTMLElement | null>, boolean] {
   const { threshold = 0.1, triggerOnce = true, rootMargin = '0px 0px -20% 0px' } = options;
   const elementRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);

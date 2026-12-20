@@ -1,9 +1,11 @@
 import { motion, useInView } from 'motion/react';
 import { useRef } from 'react';
+import { useNavigate } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 
 export default function AIAgentsCTA() {
   const ref = useRef(null);
+  const navigate = useNavigate();
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   return (
@@ -44,6 +46,8 @@ export default function AIAgentsCTA() {
 
           {/* CTA Button */}
           <motion.button
+            type="button"
+            onClick={() => navigate("/wizard")}
             initial={{ opacity: 0, scale: 0.9 }}
             animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
             transition={{ duration: 0.6, delay: 0.5 }}

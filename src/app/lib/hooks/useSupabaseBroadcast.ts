@@ -135,7 +135,7 @@ export function useSupabaseBroadcast(
     });
 
     // Check if already subscribed to prevent duplicate subscriptions
-    if (channelRef.current?.state === 'subscribed') {
+    if (channelRef.current?.state === 'joined') {
       return;
     }
 

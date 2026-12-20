@@ -5,9 +5,10 @@ import HowWeDeliverSection from './shared/HowWeDeliverSection';
 import VelocityProcessSection from './home/VelocityProcessSection';
 import TechStackSection from './home/TechStackSection';
 import AIAgentSystemsSection from './home/AIAgentSystemsSection';
+import OpenBotLink from './openbot/OpenBotLink';
 
 /* ═══════════════════════════════════════════════════════════════
-   Sun AI Agency — HomePageV3 (BCG Consulting Design System)
+   AMO AI — HomePageV3 (BCG Consulting Design System)
    ═══════════════════════════════════════════════════════════════
    
    Design Language: BCG / McKinsey / Bain consulting editorial
@@ -915,6 +916,7 @@ export default function HomePageV3() {
       <CredibilityBand />
       <StorySection />
       <SpecializedServicesSection />
+      <OpenBotLink />
       <HowWeDeliverSection />
       <MetricsBand />
       <FinalCTA />

@@ -21,53 +21,32 @@ export default function MVPv2Hero() {
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           {/* Left Column - Text Content */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-2xl"
-          >
+          <div className="max-w-2xl">
             {/* Small Label */}
-            <motion.div
-              className="mb-6"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
+            <div className="mb-6">
               <span className="text-xs uppercase tracking-[0.2em] text-white/80 font-semibold font-['Lora']">
                 MVP BUILDER
               </span>
-            </motion.div>
+            </div>
 
             {/* Headline with Italic Emphasis */}
-            <motion.h1
+            <h1
               className="text-5xl lg:text-7xl xl:text-8xl mb-8 text-white leading-[1.1]"
               style={{ fontFamily: 'Playfair Display, serif' }}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1 }}
             >
               Your AI Product,{' '}
               <span className="italic">Live</span> in 6 Weeks
-            </motion.h1>
+            </h1>
 
             {/* Supporting Paragraph */}
-            <motion.p
+            <p
               className="text-lg lg:text-xl text-white/90 mb-10 leading-relaxed font-['Lora'] max-w-xl"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
             >
               We turn product ideas into working MVPs—scoped, architected, and shipped for real users. Skip the 6-month cycle. Launch the version that proves demand.
-            </motion.p>
+            </p>
 
             {/* CTA Buttons */}
-            <motion.div
-              className="flex flex-col sm:flex-row gap-4 mb-10"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-            >
+            <div className="flex flex-col sm:flex-row gap-4 mb-10">
               <button
                 onClick={() => navigate('/booking')}
                 className="bg-[#84CC16] text-gray-900 px-8 py-4 rounded-full font-['Lora'] font-semibold hover:bg-[#73b512] hover:shadow-lg hover:shadow-[#84CC16]/30 transition-all flex items-center justify-center gap-3 text-base"
@@ -83,25 +62,15 @@ export default function MVPv2Hero() {
                 View MVPs We've Shipped
                 <ArrowRight className="w-4 h-4" />
               </button>
-            </motion.div>
+            </div>
 
             {/* Proof Line */}
-            <motion.p
-              className="text-sm text-white/60 mb-6 font-['Lora']"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
+            <p className="text-sm text-white/60 mb-6 font-['Lora']">
               8 MVPs launched in the last 12 months. 3 went on to raise funding.
-            </motion.p>
+            </p>
 
             {/* Micro-trust Row */}
-            <motion.div
-              className="flex flex-wrap gap-6"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-            >
+            <div className="flex flex-wrap gap-6">
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-[#84CC16] rounded-full" />
                 <span className="text-sm text-white/80 font-['Lora']">
@@ -120,24 +89,14 @@ export default function MVPv2Hero() {
                   Clear scope + fixed timeline
                 </span>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
           {/* Right Column - Device Mockups */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            className="relative hidden lg:block"
-          >
+          <div className="relative hidden lg:block">
             <div className="relative">
               {/* Laptop Mockup - MVP Dashboard */}
-              <motion.div
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, delay: 0.5 }}
-                className="relative z-10"
-              >
+              <div className="relative z-10">
                 {/* Laptop Frame */}
                 <div className="bg-gray-900 rounded-t-lg shadow-2xl border-2 border-gray-800">
                   {/* Screen Content */}
@@ -163,19 +122,16 @@ export default function MVPv2Hero() {
                           { label: 'Architecture', progress: 100, color: '#9DD679' },
                           { label: 'Core Build', progress: 85, color: '#0A9396' },
                           { label: 'AI + Polish', progress: 60, color: '#84CC16' },
-                        ].map((item, idx) => (
-                          <div key={idx}>
+                        ].map((item) => (
+                          <div key={item.label}>
                             <div className="flex justify-between text-xs mb-1">
                               <span className="text-white/60">{item.label}</span>
                               <span className="text-white/80">{item.progress}%</span>
                             </div>
                             <div className="h-2 bg-white/10 rounded-full overflow-hidden">
-                              <motion.div
+                              <div
                                 className="h-full rounded-full"
-                                style={{ backgroundColor: item.color }}
-                                initial={{ width: 0 }}
-                                animate={{ width: `${item.progress}%` }}
-                                transition={{ duration: 1, delay: 0.8 + idx * 0.1 }}
+                                style={{ backgroundColor: item.color, width: `${item.progress}%` }}
                               />
                             </div>
                           </div>
@@ -206,15 +162,10 @@ export default function MVPv2Hero() {
                 
                 {/* Laptop Base */}
                 <div className="bg-gradient-to-b from-gray-700 to-gray-800 h-2 w-full mx-auto rounded-b-xl shadow-lg" />
-              </motion.div>
+              </div>
 
               {/* Phone Mockup - MVP Mobile View */}
-              <motion.div
-                initial={{ opacity: 0, y: 60, x: -20 }}
-                animate={{ opacity: 1, y: 0, x: 0 }}
-                transition={{ duration: 1, delay: 0.7 }}
-                className="absolute -bottom-16 -right-8 z-20"
-              >
+              <div className="absolute -bottom-16 -right-8 z-20">
                 {/* Phone Frame */}
                 <div className="bg-gray-900 rounded-[2.5rem] shadow-2xl border-[6px] border-gray-800 w-64">
                   {/* Notch */}
@@ -282,9 +233,9 @@ export default function MVPv2Hero() {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

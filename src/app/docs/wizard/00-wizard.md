@@ -1,5 +1,5 @@
 # 00 — PROJECT BRIEF WIZARD
-# Sun AI Agency — Complete Implementation Plan
+# AMO AI — Complete Implementation Plan
 
 **Component:** `C29-WizardPage`
 **Route:** `/wizard`
@@ -302,7 +302,7 @@ IF Step 2 industry = "Fashion"
 ```
 ┌──────────────────────────────────────────────────────────────────┐
 │                                                                  │
-│  ☀ Sun AI Agency     Step 3 of 6: Goals           ✓ Auto-saved  │
+│  ☀ AMO AI            Step 3 of 6: Goals           ✓ Auto-saved  │
 │                                                                  │
 ├──────────┬──────────────────────────────────────┬────────────────┤
 │          │                                      │                │
@@ -582,7 +582,7 @@ IF Step 2 industry = "Fashion"
 │  │  +20%      │ │            │ │  -10%      │       │
 │  └────────────┘ └────────────┘ └────────────┘       │
 │  ┌──────────────────────────────────────────┐        │
-│  │  Flexible — let Sun AI recommend          │        │
+│  │  Flexible — let AMO AI recommend          │        │
 │  └──────────────────────────────────────────┘        │
 │                                                      │
 │  Budget Range *                                      │
@@ -743,7 +743,7 @@ State 5: "Finalizing recommendations"
 ```
 ┌──────────────────────────────────────────────────────────────┐
 │                                                              │
-│  ☀ Sun AI Agency                           Download PDF  ↓  │
+│  ☀ AMO AI                                  Download PDF  ↓  │
 │                                                              │
 │  ─────────────────────────────────────────────────────────   │
 │                                                              │
@@ -1558,7 +1558,7 @@ import ProposalPage from './components/wizard/ProposalPage';
 ### Full Route Tree Update
 
 ```
-sunaiagency.com
+www.amoai.ca
 │
 ├── / ──────────────── Home (V3)
 │

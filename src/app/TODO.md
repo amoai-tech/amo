@@ -1,6 +1,6 @@
-# TODO — Sun AI Agency Website
+# TODO — AMO AI
 
-**Project:** Sun AI Agency — AI Consulting & Solutions Website
+**Project:** AMO AI — AI Consulting & Solutions Website
 **Current Version:** v0.27.1
 **Last Updated:** 2026-03-14
 

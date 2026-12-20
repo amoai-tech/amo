@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["src", "vite.config.ts", "vite.figma.config.ts", "playwright.config.ts", "tests"],
+  "exclude": ["src/app/supabase/**"]
+}

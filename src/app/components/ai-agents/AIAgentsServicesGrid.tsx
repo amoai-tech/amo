@@ -131,7 +131,7 @@ export default function AIAgentsServicesGrid() {
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   return (
-    <section ref={ref} className="bg-white py-32 lg:py-40">
+    <section id="agent-capabilities" ref={ref} className="bg-white py-32 lg:py-40">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Section Header */}
         <motion.div

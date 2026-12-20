@@ -2,9 +2,10 @@ import { createBrowserRouter, Navigate, Link } from 'react-router';
 
 // Public page imports
 import Layout from './components/Layout';
+import RouteErrorBoundary from './components/RouteErrorBoundary';
 import HomePage from './components/HomePage';
 import HomePageV2 from './components/HomePageV2';
-import HomePageV3 from './components/HomePageV3';
+import PremiumHomePage from './components/home/PremiumHomePage';
 import SolutionsPage from './components/SolutionsPage';
 import IndustriesPage from './components/IndustriesPage';
 import EcommercePage from './components/EcommercePage';
@@ -20,7 +21,7 @@ import BookingPage from './components/BookingPage';
 import StyleGuidePage from './components/StyleGuidePage';
 import SectionsPage from './components/SectionsPage';
 import FinancialPage from './components/FinancialPage';
-import { ServicesPage } from './components/services/ServicesPage';
+import { ServicesPage } from './components/services/ServicesCatalogPage';
 import WebDesignPage from './pages/WebDesignPage';
 import MVPBuilderPage from './pages/MVPBuilderPage';
 import MVPv2Page from './pages/MVPv2Page';
@@ -28,10 +29,10 @@ import AIAgentsPage from './pages/AIAgentsPage';
 import WebAppsPage from './pages/WebAppsPage';
 import SalesCRMPage from './pages/SalesCRMPage';
 import SitemapPage from './components/SitemapPage';
-import ChatbotServicePage from './components/services/ChatbotServicePage';
+import ChatbotServicePage from './components/services/InteractiveChatbotPage';
 import InfographicsPage from './components/services/InfographicsPage';
 import InfographicsPageV2 from './components/services/InfographicsPageV2';
-import WhatsAppAIPage from './pages/WhatsAppAIPage';
+import WhatsAppAIPage from './pages/WhatsAppShowcasePage';
 import SupabaseArchitecturePage from './components/SupabaseArchitecturePage';
 
 // Wizard imports
@@ -91,6 +92,7 @@ export const router = createBrowserRouter([
   {
     path: '/wizard',
     Component: WizardPage,
+    ErrorBoundary: RouteErrorBoundary,
     children: [
       { path: 'processing', Component: ProcessingPage },
       { path: 'proposal', Component: ProposalPage },
@@ -100,6 +102,7 @@ export const router = createBrowserRouter([
   {
     path: '/auth',
     Component: AuthPage,
+    ErrorBoundary: RouteErrorBoundary,
   },
   // Legacy /login alias — redirect to /auth
   {
@@ -110,11 +113,13 @@ export const router = createBrowserRouter([
   {
     path: '/auth/callback',
     Component: AuthCallbackPage,
+    ErrorBoundary: RouteErrorBoundary,
   },
   // Dashboard — authenticated area with sidebar layout
   {
     path: '/app',
     Component: DashboardLayout,
+    ErrorBoundary: RouteErrorBoundary,
     children: [
       { index: true, element: <Navigate to="/app/dashboard" replace /> },
       { path: 'dashboard', Component: DashboardHome },
@@ -153,8 +158,9 @@ export const router = createBrowserRouter([
   {
     path: '/',
     Component: Layout,
+    ErrorBoundary: RouteErrorBoundary,
     children: [
-      { index: true, Component: HomePageV3 },
+      { index: true, Component: PremiumHomePage },
       { path: 'home-v1', Component: HomePage },
       { path: 'home-v4', Component: HomePageV2 },
       { path: 'solutions', Component: SolutionsPage },
@@ -179,6 +185,15 @@ export const router = createBrowserRouter([
       { path: 'services/ai-agents', Component: AIAgentsPage },
       { path: 'ai-agents', Component: AIAgentsPage },
       { path: 'web-apps', Component: WebAppsPage },
+      {
+        path: 'openbot',
+        hydrateFallbackElement: (
+          <div role="status" className="min-h-[50vh] bg-[#F5F5F0] px-6 py-16 text-center text-sm text-[#1A3A32]">
+            Loading OpenBot…
+          </div>
+        ),
+        lazy: async () => ({ Component: (await import('./pages/OpenBotPage')).default }),
+      },
       { path: 'sales-crm', Component: SalesCRMPage },
       { path: 'services/crm', Component: SalesCRMPage },
       { path: 'services/sales-crm', Component: SalesCRMPage },

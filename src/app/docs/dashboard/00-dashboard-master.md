@@ -1,7 +1,7 @@
 # 00 — DASHBOARD MASTER PLAN & PROGRESS TRACKER
-# Sun AI Agency — Full Project Status Report
+# AMO AI — Full Project Status Report
 
-**Project:** Sun AI Agency — AI Consulting & Solutions Website
+**Project:** AMO AI — AI Consulting & Solutions Website
 **Stack:** Vite + React 18 + Tailwind CSS v4 + Supabase + Vercel
 **Design System:** BCG Consulting-Inspired (Calm Luxury Editorial)
 **Current Version:** v0.16.0

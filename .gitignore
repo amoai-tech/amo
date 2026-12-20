@@ -19,3 +19,7 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
+
+# Browser test outputs
+/test-results/
+/playwright-report/

@@ -4,8 +4,10 @@
 // Realtime sync: detects external session changes (multi-tab, backend)
 
 import { createContext, useContext, useState, useEffect, useCallback, useRef, type ReactNode } from 'react';
+import { toast } from 'sonner';
 import { wizardApi } from '../../lib/supabase';
 import { useRealtimeWizardSync } from '../../lib/hooks/useRealtimeWizardSync';
+import type { Signal } from './data/wizardData';
 
 /* ────────────────── TYPES ────────────────── */
 
@@ -282,8 +284,8 @@ export function WizardProvider({ children }: { children: ReactNode }) {
 
   // Persist to localStorage on every change (debounced) with save status
   // Also persist to Supabase cloud storage with auth token
-  const resetTimerRef = useRef<ReturnType<typeof setTimeout>>();
-  const cloudSaveRef = useRef<ReturnType<typeof setTimeout>>();
+  const resetTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const cloudSaveRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
     setSaveStatus('saving');

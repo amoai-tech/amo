@@ -11,7 +11,7 @@ interface SwipeConfig {
 }
 
 export function useSwipeGesture(
-  ref: RefObject<HTMLElement>,
+  ref: RefObject<HTMLElement | null>,
   handlers: SwipeHandlers,
   config: SwipeConfig = {}
 ) {

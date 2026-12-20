@@ -1,0 +1,9 @@
+.fashion-editorial {
+  --ob-warm: #f4f3ee;
+  --fashion-champagne: #b49a72;
+  --fashion-charcoal: #202420;
+}
+
+@media (48rem <= width < 56rem) {
+  div:has(> main .fashion-editorial) > header nav > a { padding-inline: .5rem; }
+}

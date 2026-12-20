@@ -3,3 +3,23 @@
 @import 'tw-animate-css';
 @import './default_theme.css';
 @import './globals.css';
+
+/* AMO brand colors are opt-in so existing pages can adopt them progressively. */
+@theme static {
+  --color-amo-forest: #1e3d36;
+  --color-amo-ivory: #f4f3ee;
+  --color-amo-sage: #dce5dd;
+  --color-amo-charcoal: #202420;
+  --color-amo-emerald: #185d49;
+  --color-amo-royal-blue: #285780;
+  --color-amo-olive: #bdcc80;
+  --color-amo-slate: #293e47;
+  --color-amo-violet: #67518c;
+  --color-amo-terracotta: #a44d30;
+  --color-amo-champagne: #c4a476;
+  --color-amo-ocean: #397e83;
+  --color-amo-burgundy: #814653;
+  --color-amo-caramel: #d6ad83;
+  --color-amo-powder: #d9e5f0;
+  --color-amo-lavender: #e8dff0;
+}
