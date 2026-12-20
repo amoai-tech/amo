@@ -1,0 +1,40 @@
+.github/workflows/design-checks.yml
+  h_d6ab5cbf015cfa 24
+package.json
+  h_d6ab5cbf015cfa 10-11,137
+pnpm-lock.yaml
+  h_d6ab5cbf015cfa 378-380,1857-1859,4078-4081
+src/app/components/StyleGuidePage.tsx
+  h_d6ab5cbf015cfa 62
+src/app/components/dashboard/documents/DocumentManagementPage.tsx
+  h_d6ab5cbf015cfa 83,130
+src/app/components/dashboard/financial/FinancialDashboardPage.tsx
+  h_d6ab5cbf015cfa 563
+src/app/components/homev2/V2HowItWorks.tsx
+  h_d6ab5cbf015cfa 5,32-33
+src/app/components/wizard/WizardContext.tsx
+  h_d6ab5cbf015cfa 287-288
+src/app/lib/hooks/useScrollAnimation.ts
+  h_d6ab5cbf015cfa 11
+src/app/lib/hooks/useSupabaseBroadcast.ts
+  h_d6ab5cbf015cfa 138
+src/app/lib/hooks/useSwipeGesture.ts
+  h_d6ab5cbf015cfa 14
+src/app/lib/supabase.ts
+  h_d6ab5cbf015cfa 34,446,449,455,474,486,513-515,529,572,601,631,643
+tsconfig.frontend.json
+  h_d6ab5cbf015cfa 1-5
+vite.figma.config.ts
+  h_d6ab5cbf015cfa 85-89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e1eb31e1c451d48acd4df755f22d6a2dccef8950",
+  "prompts": {},
+  "humans": {
+    "h_d6ab5cbf015cfa": {
+      "author": "amo-tech-ai <it@socialmediaville.ca>"
+    }
+  }
+}
