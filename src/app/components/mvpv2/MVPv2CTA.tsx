@@ -14,20 +14,11 @@ export default function MVPv2CTA() {
         }}
       />
 
-      {/* Animated top divider line */}
-      <motion.div
-        className="absolute top-0 left-1/2 -translate-x-1/2 h-[2px] bg-[#84CC16]"
-        initial={{ width: 0 }}
-        animate={isInView ? { width: '100%' } : { width: 0 }}
-        transition={{ duration: 1.2, ease: 'easeOut' }}
-      />
+      {/* Top divider line */}
+      <div className="absolute inset-x-0 top-0 h-[2px] bg-[#84CC16]" aria-hidden="true" />
 
       <div className="relative max-w-4xl mx-auto px-6 lg:px-8 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8 }}
-        >
+        <div>
           <h2
             className="text-4xl lg:text-5xl mb-8"
             style={{ fontFamily: 'Playfair Display, serif' }}
@@ -57,7 +48,7 @@ export default function MVPv2CTA() {
           {/* <p className="mt-4 text-sm text-[#84CC16] font-['Lora'] italic">
             Limited build slots available this month.
           </p> */}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

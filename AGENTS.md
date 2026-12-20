@@ -1,4 +1,4 @@
-# Sun AI Agency Project
+# AMO AI Project
 
 React + Vite + Tailwind CSS project running inside Figma Make.
 

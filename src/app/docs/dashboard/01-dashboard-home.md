@@ -24,8 +24,8 @@ The command center. First screen after login for users who completed the wizard.
 │  240px      │  ┌──────────────────────────────────────────────────────┐    │
 │  #1A1A1A    │  │ Dashboard                              🔔    JD ▾   │    │
 │             │  └──────────────────────────────────────────────────────┘    │
-│  ☀ Sun AI   │                                                              │
-│  Agency     │  MAIN CONTENT — max-w-[1200px] mx-auto px-8 py-8            │
+│  ☀ AMO AI   │                                                              │
+│             │  MAIN CONTENT — max-w-[1200px] mx-auto px-8 py-8            │
 │             │  #F5F5F0 background                                          │
 │  ──────────│                                                              │
 │             │  ┌──────────────────────────────────────────────────────┐    │

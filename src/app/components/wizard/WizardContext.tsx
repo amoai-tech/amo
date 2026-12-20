@@ -4,8 +4,10 @@
 // Realtime sync: detects external session changes (multi-tab, backend)
 
 import { createContext, useContext, useState, useEffect, useCallback, useRef, type ReactNode } from 'react';
+import { toast } from 'sonner';
 import { wizardApi } from '../../lib/supabase';
 import { useRealtimeWizardSync } from '../../lib/hooks/useRealtimeWizardSync';
+import type { Signal } from './data/wizardData';
 
 /* ────────────────── TYPES ────────────────── */
 

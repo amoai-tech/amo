@@ -1,0 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Keep the existing navigation intact at the narrow edge of desktop layout. */
+@media (48rem <= width < 56rem) {
+  div:has(> main .sales-crm-page) > header nav > a {
+    padding-inline: .5rem;
+  }
+}

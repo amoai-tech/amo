@@ -4,10 +4,11 @@ import Header from './Header';
 import Footer from './Footer';
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+  const isOpenBotAnchor = /^\/openbot\/?$/.test(pathname) && (hash === '#use-cases' || hash === '#openbot-demo');
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (!isOpenBotAnchor) window.scrollTo(0, 0);
+  }, [pathname, isOpenBotAnchor]);
   return null;
 }
 

@@ -1,0 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.commerce-editorial { --ob-warm: #f4f3ee; --commerce-interface: 'Inter', system-ui, sans-serif; }
+
+@media (48rem <= width < 56rem) {
+  div:has(> main .commerce-editorial) > header nav > a { padding-inline: .5rem; }
+}

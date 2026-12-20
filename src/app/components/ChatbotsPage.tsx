@@ -10,6 +10,7 @@ import AgentSystemDiagram from './chatbots/AgentSystemDiagram';
 import GeminiTechnology from './chatbots/GeminiTechnology';
 import BusinessBenefits from './chatbots/BusinessBenefits';
 import ChatbotsCTA from './chatbots/ChatbotsCTA';
+import OpenBotLink from './openbot/OpenBotLink';
 
 export default function ChatbotsPage() {
   const nav = useNavigate();
@@ -53,6 +54,7 @@ export default function ChatbotsPage() {
       <GeminiTechnology />
       
       <BusinessBenefits />
+      <OpenBotLink />
       
       <ChatbotsCTA 
         onPrimaryClick={handlePrimaryClick}

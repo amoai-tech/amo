@@ -40,11 +40,7 @@ export default function MVPBottomCTA() {
         </p>
 
         {/* CTA Button */}
-        <div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-        >
+        <div>
           <button
             onClick={() => navigate('/booking')}
             className="bg-[#84CC16] text-gray-900 px-10 py-4 rounded-full font-['Lora'] text-lg font-semibold hover:bg-[#73b512] hover:shadow-lg hover:shadow-[#84CC16]/30 transition-all inline-flex items-center gap-3"

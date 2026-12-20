@@ -20,54 +20,33 @@ export default function MVPHero() {
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           {/* Left Column - Text Content */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-2xl"
-          >
+          <div className="max-w-2xl">
             {/* Small Label */}
-            <motion.div
-              className="mb-6"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
+            <div className="mb-6">
               <span className="text-xs uppercase tracking-[0.2em] text-white/80 font-semibold font-['Lora']">
                 MVP BUILDER SERVICE
               </span>
-            </motion.div>
+            </div>
 
             {/* Headline with Italic Emphasis */}
-            <motion.h1
+            <h1
               className="text-5xl lg:text-7xl xl:text-8xl mb-8 text-white leading-[1.1]"
               style={{ fontFamily: 'Playfair Display, serif' }}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1 }}
             >
               Your AI product,{' '}
               <span className="italic">live in 6 weeks</span>
-            </motion.h1>
+            </h1>
 
             {/* Supporting Paragraph */}
-            <motion.p
+            <p
               className="text-lg lg:text-xl text-white/90 mb-10 leading-relaxed font-['Lora'] max-w-xl"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
             >
               We turn product ideas into working MVPs — scoped, architected, and built for market validation.
               Skip the 6-month cycle and get a production-grade application in front of users fast.
-            </motion.p>
+            </p>
 
             {/* CTA Buttons */}
-            <motion.div
-              className="flex flex-col sm:flex-row gap-4 mb-8"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-            >
+            <div className="flex flex-col sm:flex-row gap-4 mb-8">
               <button
                 onClick={() => navigate('/booking')}
                 className="bg-[#84CC16] text-gray-900 px-8 py-4 rounded-full font-['Lora'] font-semibold hover:bg-[#73b512] hover:shadow-lg hover:shadow-[#84CC16]/30 transition-all flex items-center justify-center gap-3 text-base"
@@ -83,31 +62,21 @@ export default function MVPHero() {
                 View MVPs We've Shipped
                 <ArrowRight className="w-4 h-4" />
               </button>
-            </motion.div>
+            </div>
 
             {/* Trust Badge */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="flex items-center gap-3 text-white/60 text-sm font-['Lora']"
-            >
+            <div className="flex items-center gap-3 text-white/60 text-sm font-['Lora']">
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-[#84CC16] rounded-full" />
                 <span>8 MVPs launched</span>
               </div>
               <span>•</span>
               <span>3 raised funding</span>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
           {/* Right Column - 6-Week Timeline Visual */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            className="relative hidden lg:block"
-          >
+          <div className="relative hidden lg:block">
             <div className="bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/20 shadow-2xl">
               <h3 className="font-['Playfair_Display'] text-3xl text-white mb-8">
                 6-Week Timeline
@@ -121,12 +90,9 @@ export default function MVPHero() {
                   { week: 'Week 3-4', title: 'Core Development', color: '#84CC16' },
                   { week: 'Week 5', title: 'AI Integration', color: '#84CC16' },
                   { week: 'Week 6', title: 'Launch 🚀', color: '#FF6B4A' },
-                ].map((step, index) => (
-                  <motion.div
+                ].map((step) => (
+                  <div
                     key={step.week}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
                     className="flex items-center gap-4"
                   >
                     <div
@@ -143,7 +109,7 @@ export default function MVPHero() {
                         </span>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
 
@@ -163,7 +129,7 @@ export default function MVPHero() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
